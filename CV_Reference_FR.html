@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Achraf ECHABANI - Ingénieur Biomédical</title>
+    
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-primary: #2c5364;
+            --color-accent: #0f9b8e;
+            --color-text: #333333;
+            --color-text-muted: #555555;
+            --color-bg: #ffffff;
+            --color-sidebar: #f8f9fa;
+            --color-border: #e0e0e0;
+            
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+            
+            --sidebar-width: 30%;
+            --main-width: 70%;
+        }
+
+        @page { size: A4; margin: 0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: var(--font-body);
+            background: #525659;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        .cv-container {
+            width: 210mm;
+            height: 297mm;
+            background: var(--color-bg);
+            display: grid;
+            grid-template-columns: var(--sidebar-width) var(--main-width);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .accent-bar {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 5px;
+            background: linear-gradient(90deg, var(--color-primary) 30%, var(--color-accent) 30%);
+            z-index: 10;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            background: var(--color-sidebar);
+            padding: 30px 18px;
+            border-right: 1px solid var(--color-border);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .photo {
+            width: 100px; height: 100px;
+            margin: 0 auto 5px;
+            border-radius: 50%;
+            background: white;
+            padding: 3px;
+            border: 1px solid var(--color-border);
+            overflow: hidden;
+        }
+        .photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 10%; }
+
+        .sidebar-section { margin-bottom: 5px; }
+        .sidebar-title {
+            font-family: var(--font-heading);
+            font-size: 13px;
+            color: var(--color-primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--color-accent);
+            padding-bottom: 3px;
+            margin-bottom: 10px;
+        }
+
+        .contact-item { margin-bottom: 8px; }
+        .contact-label { font-size: 8px; color: var(--color-accent); text-transform: uppercase; font-weight: 700; }
+        .contact-value { font-size: 11px; color: var(--color-text); display: block; text-decoration: none; }
+
+        .edu-item { margin-bottom: 10px; }
+        .edu-degree { font-size: 11.5px; font-weight: 700; color: var(--color-text); line-height: 1.2; }
+        .edu-school { font-size: 10px; color: var(--color-text-muted); }
+        .edu-year { font-size: 10px; color: var(--color-accent); font-weight: 700; }
+
+        .cert-item { font-size: 10px; color: #444; margin-bottom: 5px; padding-left: 8px; border-left: 2px solid var(--color-accent); line-height: 1.2; }
+        
+        .skill-group { margin-bottom: 8px; }
+        .skill-group-name { font-size: 10px; font-weight: 700; color: var(--color-text); margin-bottom: 5px; }
+        .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+        .tag { font-size: 10px; background: white; border: 1px solid #dcdcdc; padding: 2px 6px; border-radius: 3px; color: #444; }
+        .tag.highlight { border-color: var(--color-accent); color: var(--color-primary); font-weight: 600; background: rgba(15, 155, 142, 0.05); }
+
+        .lang-row { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px; }
+        .lang-level { color: var(--color-accent); font-weight: 700; }
+        .qual-text { font-size: 10px; color: var(--color-text-muted); line-height: 1.4; text-align: justify; }
+
+        /* MAIN CONTENT (12px base) */
+        .main-content {
+            padding: 35px 35px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header { margin-bottom: 20px; }
+        .name {
+            font-family: var(--font-heading);
+            font-size: 38px;
+            font-weight: 700;
+            color: var(--color-primary);
+            line-height: 1;
+        }
+        .subtitle {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            letter-spacing: 2px;
+            margin-top: 8px;
+            font-weight: 700;
+        }
+        .summary {
+            font-size: 12px;
+            line-height: 1.55;
+            color: #444;
+            margin-top: 15px;
+            border-left: 3px solid var(--color-sidebar);
+            padding-left: 15px;
+            text-align: justify;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            color: var(--color-primary);
+            border-bottom: 2px solid var(--color-sidebar);
+            padding-bottom: 5px;
+            margin-top: 22px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 6px; height: 6px;
+            background: var(--color-accent);
+            margin-right: 10px;
+        }
+        .section-title:first-of-type { margin-top: 0; }
+
+        /* Experiences */
+        .job { margin-bottom: 15px; }
+        .job-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
+        .job-role { font-size: 13px; font-weight: 700; color: var(--color-text); }
+        .job-company { font-weight: 400; color: var(--color-primary); }
+        .job-dates { font-size: 11px; color: var(--color-text-muted); font-weight: 700; }
+        .job-meta { font-size: 10.5px; color: var(--color-accent); font-style: italic; margin-bottom: 5px; display: block; }
+        
+        .job-list { padding-left: 12px; list-style: none; }
+        .job-list li {
+            font-size: 12px;
+            color: #444;
+            line-height: 1.45;
+            margin-bottom: 4px;
+            position: relative;
+            text-align: justify;
+        }
+        .job-list li::before {
+            content: '›';
+            font-weight: 700;
+            color: var(--color-accent);
+            position: absolute;
+            left: -12px;
+            font-size: 16px;
+            line-height: 12px;
+        }
+
+        /* Projects (Moved to Main) */
+        .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .project-card {
+            background: #fafafa;
+            padding: 10px;
+            border-left: 3px solid var(--color-primary);
+        }
+        .proj-name { font-size: 12px; font-weight: 700; color: var(--color-primary); margin-bottom: 4px; display: block; }
+        .proj-desc { font-size: 11px; color: #555; line-height: 1.4; text-align: justify; }
+
+        #ats-hack { display: none; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .cv-container { box-shadow: none; margin: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<script>
+    const CV_CONFIG = {
+        fixed: {
+            name: "Achraf ECHABANI",
+            subtitle: "Ingénieur biomédical à la recherche d'un CDI",
+            photo: "Achraf-profile.jpg",
+            contact: [
+                { label: 'Email', value: 'Achrafechabani@gmail.com' },
+                { label: 'Téléphone', value: '+33 7 65 16 15 30' },
+                { label: 'LinkedIn', value: '/achraf-echabani' },
+                { label: 'Localisation', value: 'Paris, France' },
+                { label: 'Permis', value: 'Catégorie B' }
+            ],
+            education: [
+                { title: "Master en Ingénierie de la santé", date: "2024 – 2025", school: "Université de Rouen" },
+                { title: "Ingénieur d'État en Biomédical", date: "2018 – 2021", school: "Université Mohammed V" }
+            ],
+            languages: [
+                { name: "Français", level: "Courant" },
+                { name: "Anglais", level: "Courant" },
+                { name: "Arabe", level: "Maternel" }
+            ],
+            qualities: "Adaptabilité, Autonomie, Résilience, Éthique professionnelle."
+        },
+        jobSpecific: {
+            title: "Ingénieur Biomédical",
+            summary: "Ingénieur Biomédical de terrain avec 3 ans d'expérience en maintenance d'équipements critiques et optimisation des services. Doté de solides compétences en conformité réglementaire et support IT, je déploie des solutions techniques durables pour assurer la performance et la fiabilité des équipements de santé.",
+            experiences: [
+                {
+                    title: "Ingénieur optimisation des services",
+                    date: "03/2025 – 09/2025",
+                    company: "| EssilorLuxottica, Paris",
+                    meta: "Stage PFE - Technical & Business Support Team",
+                    tasks: [
+                        "<b>Conformité :</b> Rédaction et mise en conformité des procédures techniques, garantissant la standardisation des interventions maintenance.",
+                        "<b>Optimisation :</b> Développement d'un outil de reporting automatisé (Python, VBA) pour l'analyse des KPI de maintenance et le suivi des incidents.",
+                        "<b>Digitalisation :</b> Implémentation d'une solution d'archivage numérique réduisant le temps de recherche documentaire pour les équipes support."
+                    ]
+                },
+                {
+                    title: "Ingénieur service terrain",
+                    date: "01/2022 – 01/2024",
+                    company: "| Reacting SARL, Casablanca",
+                    meta: "Full-Time CDI - Département Technique",
+                    tasks: [
+                        "<b>Installation & Maintenance :</b> Installation, mise en service et maintenance curative/préventive des unités de mammographie METALTRONICA et des tables de dissection virtuelle ANATOMAGE.",
+                        "<b>Support IT :</b> Intégration et administration des solutions logicielles ALMA, configuration de l'interopérabilité DICOM/PACS, paramétrage réseau (TCP/IP), gestion de bases de données SQL et dépannage système (Windows/Linux).",
+                        "<b>Formation :</b> Animation de sessions de formation technique pour les professionnels de la santé sur l'utilisation avancée des équipements d'imagerie et des tables de dissection virtuelle."
+                    ]
+                },
+                {
+                    title: "Chargé des affaires réglementaires",
+                    date: "03/2021 – 09/2021",
+                    company: "| Best Health, Rabat",
+                    meta: "Stage PFE - Service Affaires Réglementaires",
+                    tasks: [
+                        "<b>Homologation & Marché :</b> Optimisation du processus d'enregistrement pour plus de 4000 instruments de la marque RUDOLF Medical destinés au marché marocain, en stricte conformité avec la loi 84-12.",
+                        "<b>Veille Réglementaire :</b> Analyse comparative entre la loi 84-12 et le règlement européen MDR 2017/745, identifiant les nouveaux enjeux et les points critiques de mise en conformité pour les importateurs."
+                    ]
+                }
+            ],
+            projects: [
+                { name: "Longform.online (SaaS)", desc: "Développement d'une plateforme web transformant des résumés de livres en expériences d'apprentissage visuelles interactives." },
+                { name: "Système de ticketing SAV", desc: "Conception d'un outil de gestion des interventions assurant la traçabilité des équipements tout au long de leur cycle de vie." },
+                { name: "IA & imagerie médicale", desc: "Fine-tuning du modèle Meta SAM2 pour la segmentation de tumeurs cérébrales sur des images DICOM." }
+            ],
+            certificates: [
+                "<b>Support Tech L1/L2</b> – Essilor Instruments (AKR, Vision-R/S, WAM)",
+                "<b>Install & Maintenance</b> – Metaltronica (Helianthus C)",
+                "<b>Support & Training</b> – Anatomage Table 10",
+                "<b>Advanced Excel/VBA</b> – Macquarie",
+                "<b>Machine Learning</b> – DeepLearning.AI"
+            ],
+            skills: [
+                { cat: "Biomédical", items: ["ISO 13485", "MDR 2017/745", "DICOM / PACS", "Imagerie", "Maintenance"] },
+                { cat: "IT", items: ["Admin Windows/Linux", "TCP/IP", "SQL", "Python", "Excel VBA"] }
+            ]
+        }
+    };
+
+    window.onload = () => {
+        const { fixed, jobSpecific } = CV_CONFIG;
+        document.getElementById('profile-img').src = fixed.photo;
+        document.getElementById('contact-list').innerHTML = fixed.contact.map(c => `<div class="contact-item"><span class="contact-label">${c.label}</span><span class="contact-value">${c.value}</span></div>`).join('');
+        document.getElementById('edu-list').innerHTML = fixed.education.map(e => `<div class="edu-item"><div class="edu-degree">${e.title}</div><div class="edu-school">${e.school}</div><div class="edu-year">${e.date}</div></div>`).join('');
+        document.getElementById('cert-list').innerHTML = jobSpecific.certificates.map(c => `<div class="cert-item">${c}</div>`).join('');
+        document.getElementById('skills-list').innerHTML = jobSpecific.skills.map(s => `<div class="skill-group"><div class="skill-group-name">${s.cat}</div><div class="tags">${s.items.map(t => `<span class="tag ${t.length < 5 ? 'highlight' : ''}">${t}</span>`).join('')}</div></div>`).join('');
+        document.getElementById('lang-list').innerHTML = fixed.languages.map(l => `<div class="lang-row"><span>${l.name}</span><span class="lang-level">${l.level}</span></div>`).join('');
+        document.getElementById('qual-list').innerText = fixed.qualities;
+        document.getElementById('user-name').innerText = fixed.name;
+        document.getElementById('user-subtitle').innerText = jobSpecific.title || fixed.subtitle;
+        document.getElementById('user-summary').innerHTML = jobSpecific.summary;
+        document.getElementById('experience-list').innerHTML = jobSpecific.experiences.map(exp => `<div class="job"><div class="job-header"><div class="job-role">${exp.title} <span class="job-company">${exp.company}</span></div><div class="job-dates">${exp.date}</div></div><span class="job-meta">${exp.meta}</span><ul class="job-list">${exp.tasks.map(t => `<li>${t}</li>`).join('')}</ul></div>`).join('');
+        
+        // Render Projects Grid
+        document.getElementById('projects-grid').innerHTML = jobSpecific.projects.map(p => `
+            <div class="project-card"><span class="proj-name">${p.name}</span><p class="proj-desc">${p.desc}</p></div>`).join('');
+    };
+</script>
+
+<div class="cv-container">
+    <div class="accent-bar"></div>
+    <aside class="sidebar">
+        <div class="photo"><img id="profile-img" src="" alt="Achraf Echabani"></div>
+        <div class="sidebar-section"><div class="sidebar-title">Contact</div><div id="contact-list"></div></div>
+        <div class="sidebar-section"><div class="sidebar-title">Formation</div><div id="edu-list"></div></div>
+        <div class="sidebar-section"><div class="sidebar-title">Certifications</div><div id="cert-list"></div></div>
+        <div class="sidebar-section"><div class="sidebar-title">Compétences</div><div id="skills-list"></div></div>
+        <div class="sidebar-section"><div class="sidebar-title">Qualités</div><p id="qual-list" class="qual-text"></p></div>
+        <div class="sidebar-section"><div class="sidebar-title">Langues</div><div id="lang-list"></div></div>
+    </aside>
+    <main class="main-content">
+        <header class="header"><h1 id="user-name" class="name"></h1><div id="user-subtitle" class="subtitle"></div><div id="user-summary" class="summary"></div></header>
+        <section><h2 class="section-title">Expériences Professionnelles</h2><div id="experience-list"></div></section>
+        <section><h2 class="section-title">Projets</h2><div id="projects-grid" class="projects-grid"></div></section>
+    </main>
+</div>
+
+</body>
+</html>
